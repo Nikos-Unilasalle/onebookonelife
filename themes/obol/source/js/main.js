@@ -71,3 +71,41 @@
     });
   }
 })();
+
+/* Calaméo reader (books without a PDF): loaded only on click */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-calameo]');
+  if (!root) return;
+  var stage = root.querySelector('[data-calameo-stage]');
+  var tabs = root.querySelectorAll('[data-bkcode]');
+  var current = tabs.length ? tabs[0].getAttribute('data-bkcode') : null;
+  var started = false;
+
+  function show(code) {
+    var iframe = stage.querySelector('iframe');
+    if (!iframe) {
+      stage.innerHTML = '';
+      iframe = document.createElement('iframe');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('allow', 'fullscreen');
+      iframe.title = 'Book reader';
+      stage.appendChild(iframe);
+      stage.classList.add('is-playing');
+    }
+    iframe.src = 'https://v.calameo.com/?bkcode=' + encodeURIComponent(code) + '&mode=viewer&showsharemenu=false';
+  }
+
+  root.addEventListener('click', function (e) {
+    if (e.target.closest('[data-calameo-open]')) { started = true; show(current); return; }
+    var tab = e.target.closest('[data-bkcode]');
+    if (!tab || tab.classList.contains('is-static') || tab.classList.contains('is-active')) return;
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    current = tab.getAttribute('data-bkcode');
+    if (started) show(current);
+  });
+})();

@@ -27,4 +27,6 @@ This website has no account, no form and no comment system, and it does not use 
 
 **Embedded videos** are only loaded when you click on them, from YouTube's privacy-enhanced domain (youtube-nocookie.com). From that moment, YouTube's own privacy policy applies.
 
+**Some books are displayed with Calaméo's reader.** It is only loaded when you click on « Open the book »; from that moment, Calaméo's own privacy policy applies.
+
 In accordance with the GDPR, you can exercise your rights of access, rectification and erasure by writing to the address above.

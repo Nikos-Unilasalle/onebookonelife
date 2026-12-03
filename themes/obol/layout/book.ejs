@@ -1,6 +1,8 @@
 <%
   var base = page.path.replace(/index\.html$/, '');
-  var editions = page.editions || [];
+  var allEditions = page.editions || [];
+  var editions = allEditions.filter(function (e) { return e.pdf; });
+  var calameoEditions = allEditions.filter(function (e) { return e.calameo && !e.pdf; });
   var first = editions[0];
 %>
 <section class="book-hero">
@@ -17,7 +19,7 @@
       <% if (page.themes && page.themes.length) { %>
         <ul class="tags" aria-label="Themes"><% page.themes.forEach(function (t) { %><li><%= t %></li><% }) %></ul>
       <% } %>
-      <% if (first) { %>
+      <% if (first || calameoEditions.length) { %>
         <a class="btn btn--yellow btn--large" href="#reader" data-scroll-reader><%- partial('_partial/icon', { name: 'book' }) %> Read the book</a>
       <% } %>
       <% if (page.author_note) { %>
@@ -83,6 +85,27 @@
 <% } %>
 <script type="module" src="<%- url_for('js/flipbook.js') %>"></script>
 <script src="<%- url_for('vendor/page-flip.browser.js') %>" defer></script>
+<% } else if (calameoEditions.length) { %>
+<section class="reader-section" id="reader">
+  <div class="container">
+    <div class="calameo" data-calameo>
+      <div class="flipbook__langs"<% if (calameoEditions.length > 1) { %> role="tablist" aria-label="Choose a language"<% } %>>
+        <% calameoEditions.forEach(function (e, i) { %>
+          <button type="button" class="chip<% if (i === 0) { %> is-active<% } %><% if (calameoEditions.length === 1) { %> is-static<% } %>"<% if (calameoEditions.length > 1) { %> role="tab" aria-selected="<%= i === 0 %>"<% } %>
+                  data-bkcode="<%= e.calameo %>" lang="<%= e.code || '' %>"><%= e.lang %></button>
+        <% }) %>
+      </div>
+      <div class="calameo__stage" data-calameo-stage>
+        <% if (page.cover) { %><img class="calameo__backdrop" src="<%- url_for(base + page.cover) %>" alt="" width="560" height="560"><% } %>
+        <div class="calameo__poster">
+          <% if (page.cover) { %><img class="calameo__cover" src="<%- url_for(base + page.cover) %>" alt="" width="300" height="300"><% } %>
+          <button type="button" class="btn btn--yellow btn--large" data-calameo-open><%- partial('_partial/icon', { name: 'book' }) %> Open the book</button>
+          <p class="calameo__note">This book opens in Calaméo's reader. Clicking loads content from calameo.com.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <% } %>
 
 <%
