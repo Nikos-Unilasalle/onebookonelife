@@ -83,7 +83,7 @@
   </div>
 </section>
 <% } %>
-<script type="module" src="<%- url_for('js/flipbook.js') %>"></script>
+<script type="module" src="<%- asset_url('js/flipbook.js') %>"></script>
 <script src="<%- url_for('vendor/page-flip.browser.js') %>" defer></script>
 <% } else if (calameoEditions.length) { %>
 <section class="reader-section" id="reader">
