@@ -17,6 +17,10 @@ social:
 
 footer:
   tagline: "Beautiful stories, beautiful messages."
+  logo:
+    name: UniLaSalle — Institut Polytechnique
+    image: img/unilasalle.png
+    url: https://www.unilasalle.fr/
   partners: "Carried by UniLaSalle · Initiated at CY Cergy Paris Université · A contribution to UNESCO's Futures of Education initiative"
   links:
     - { label: Legal notice, path: legal/ }

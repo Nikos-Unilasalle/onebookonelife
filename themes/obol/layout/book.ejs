@@ -3,6 +3,9 @@
   var allEditions = page.editions || [];
   var editions = allEditions.filter(function (e) { return e.pdf; });
   var calameoEditions = allEditions.filter(function (e) { return e.calameo && !e.pdf; });
+  var linkEditions = allEditions.filter(function (e) { return e.url && !e.pdf && !e.calameo; });
+  function hostOf(u) { var m = String(u).match(/^https?:\/\/(?:www\.)?([^\/]+)/); return m ? m[1] : u; }
+  function siteName(u) { var h = hostOf(u); return ({ 'flipsnack.com': 'Flipsnack', 'calameo.com': 'Calaméo', 'heyzine.com': 'Heyzine', 'drive.google.com': 'Google Drive' })[h] || h; }
   var first = editions[0];
 %>
 <section class="book-hero">
@@ -19,7 +22,9 @@
       <% if (page.themes && page.themes.length) { %>
         <ul class="tags" aria-label="Themes"><% page.themes.forEach(function (t) { %><li><%= t %></li><% }) %></ul>
       <% } %>
-      <% if (first || calameoEditions.length) { %>
+      <% if (!first && !calameoEditions.length && linkEditions.length) { %>
+        <a class="btn btn--yellow btn--large" href="<%= linkEditions[0].url %>" target="_blank" rel="noopener"><%- partial('_partial/icon', { name: 'book' }) %> Read the book</a>
+      <% } else if (first || calameoEditions.length) { %>
         <a class="btn btn--yellow btn--large" href="#reader" data-scroll-reader><%- partial('_partial/icon', { name: 'book' }) %> Read the book</a>
       <% } %>
       <% if (page.author_note) { %>
@@ -85,6 +90,25 @@
 <% } %>
 <script type="module" src="<%- asset_url('js/flipbook.js') %>"></script>
 <script src="<%- url_for('vendor/page-flip.browser.js') %>" defer></script>
+<% } else if (linkEditions.length) { %>
+<section class="reader-section" id="reader">
+  <div class="container">
+    <div class="calameo">
+      <div class="calameo__stage">
+        <% if (page.cover) { %><img class="calameo__backdrop" src="<%- url_for(base + page.cover) %>" alt="" width="560" height="560"><% } %>
+        <div class="calameo__poster">
+          <% if (page.cover) { %><img class="calameo__cover" src="<%- url_for(base + page.cover) %>" alt="" width="300" height="300"><% } %>
+          <div class="external-editions">
+            <% linkEditions.forEach(function (e, i) { %>
+              <a class="btn <%= i === 0 ? 'btn--yellow btn--large' : 'btn--white' %>" href="<%= e.url %>" target="_blank" rel="noopener" lang="<%= e.code || '' %>"><%- partial('_partial/icon', { name: 'book' }) %> Read the book<% if (linkEditions.length > 1) { %> — <%= e.lang %><% } %></a>
+            <% }) %>
+          </div>
+          <p class="calameo__note"><%= linkEditions.length === 1 ? 'In ' + linkEditions[0].lang + ' · ' : '' %>Opens on <%= siteName(linkEditions[0].url) %>, in a new tab.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <% } else if (calameoEditions.length) { %>
 <section class="reader-section" id="reader">
   <div class="container">

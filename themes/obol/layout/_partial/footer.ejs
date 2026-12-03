@@ -24,6 +24,13 @@
       </ul>
     </div>
   </div>
-  <p class="site-footer__partners"><%= theme.footer.partners %></p>
+  <div class="site-footer__partners">
+    <% if (theme.footer.logo) { %>
+      <a class="partner-logo" href="<%= theme.footer.logo.url %>" rel="noopener" target="_blank">
+        <img src="<%- url_for(theme.footer.logo.image) %>" alt="<%= theme.footer.logo.name %>" width="320" height="114" loading="lazy">
+      </a>
+    <% } %>
+    <p><%= theme.footer.partners %></p>
+  </div>
   <p class="site-footer__copy">© <%= new Date().getFullYear() %> One Book One Life</p>
 </footer>
