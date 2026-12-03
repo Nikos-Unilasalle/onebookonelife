@@ -27,7 +27,7 @@ jobs:
 
       - name: Configure Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # url and root are taken from GitHub Pages itself, so the site works both as
       # https://<user>.github.io/<repo>/ and on a custom domain without editing _config.yml.
