@@ -543,3 +543,39 @@ strong { color: var(--ink-strong); }
 .chip:is([lang="ta"], [lang="ja"], [lang="ko"], [lang="zh"], [lang="vi"]) { font-family: var(--font-body), system-ui, sans-serif; font-weight: 600; }
 
 .external-editions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1rem; }
+
+/* ---------- Video lightbox ---------- */
+html.has-lightbox { overflow: hidden; }
+.lightbox {
+  width: min(94vw, 1180px); max-width: none; max-height: 94vh; margin: auto; padding: 0;
+  border: 0; background: transparent; overflow: visible; color: var(--white);
+}
+.lightbox::backdrop { background: rgba(26, 20, 8, .82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lightbox[open] { animation: lightbox-in .45s cubic-bezier(.2, .7, .2, 1); }
+.lightbox[open]::backdrop { animation: fade-in .3s ease; }
+@keyframes lightbox-in { from { opacity: 0; transform: translateY(24px) scale(.96) rotate(-1deg); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.lightbox__inner { position: relative; }
+.lightbox__frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(94vh - 7rem); margin: 0 auto;
+  border-radius: 22px 30px 24px 32px / 30px 22px 32px 24px; overflow: hidden; background: #000;
+  box-shadow: 0 0 0 8px var(--yellow), 0 40px 80px -20px rgba(0, 0, 0, .6);
+}
+.lightbox__frame.is-vertical { aspect-ratio: 9 / 16; width: auto; height: calc(94vh - 7rem); }
+.lightbox__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lightbox__meta { text-align: center; margin-top: 1.6rem; }
+.lightbox__title { font-size: clamp(1.4rem, 3vw, 2rem); color: var(--white); margin: 0; }
+.lightbox__caption { margin: .2rem 0 0; font-family: var(--font-script); font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: var(--yellow); }
+.lightbox__close {
+  position: absolute; top: -1.3rem; right: -1.3rem; z-index: 2; display: grid; place-items: center;
+  width: 3.2rem; height: 3.2rem; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--yellow); color: var(--ink-strong); box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  transition: transform .35s var(--ease-bounce);
+}
+.lightbox__close:hover { transform: rotate(90deg) scale(1.08); }
+.lightbox__close .icon { width: 1.4rem; height: 1.4rem; }
+@media (max-width: 720px) {
+  .lightbox { width: 100vw; }
+  .lightbox__frame { border-radius: 0; box-shadow: 0 0 0 0 transparent, 0 30px 60px -20px rgba(0, 0, 0, .6); }
+  .lightbox__close { top: -4rem; right: 1rem; }
+}

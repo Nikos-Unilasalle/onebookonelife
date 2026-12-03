@@ -3,7 +3,9 @@
   var tone = tones[(typeof i !== 'undefined' ? i : 0) % 3];
 %>
 <article class="testimony tone-<%= tone %>" data-continent="<%= t.continent %>">
-  <button class="testimony__video" type="button" data-youtube="<%= t.youtube %>" aria-label="Play <%= t.name %>'s testimony">
+  <button class="testimony__video" type="button" data-lightbox="<%= t.youtube %>"<% if (t.vertical) { %> data-vertical<% } %>
+          data-title="<%= t.name %>" data-caption="<%= t.age %> years old · <%= t.place %><%= t.topic ? ' · ' + t.topic : '' %>"
+          aria-label="Play <%= t.name %>'s testimony" aria-haspopup="dialog">
     <img src="https://i.ytimg.com/vi/<%= t.youtube %>/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
     <span class="testimony__play"><%- partial('_partial/icon', { name: 'play' }) %></span>
   </button>

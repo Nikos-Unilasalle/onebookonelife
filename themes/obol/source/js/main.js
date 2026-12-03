@@ -109,3 +109,65 @@
     if (started) show(current);
   });
 })();
+
+/* Video lightbox (testimonies): the video opens large, centred, over the page */
+(function () {
+  'use strict';
+  var dialog = null;
+  var lastTrigger = null;
+
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'lightbox';
+    dialog.setAttribute('aria-label', 'Video');
+    dialog.innerHTML =
+      '<div class="lightbox__inner">' +
+        '<button type="button" class="lightbox__close" aria-label="Close">' +
+          '<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' +
+        '</button>' +
+        '<div class="lightbox__frame"></div>' +
+        '<div class="lightbox__meta"><p class="lightbox__title display-type"></p><p class="lightbox__caption"></p></div>' +
+      '</div>';
+    document.body.appendChild(dialog);
+    dialog.querySelector('.lightbox__close').addEventListener('click', close);
+    // click on the dark backdrop (outside the inner box) closes
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
+    dialog.addEventListener('close', function () {
+      dialog.querySelector('.lightbox__frame').innerHTML = '';
+      document.documentElement.classList.remove('has-lightbox');
+      if (lastTrigger) lastTrigger.focus();
+    });
+  }
+
+  function open(btn) {
+    if (!dialog) build();
+    lastTrigger = btn;
+    var id = btn.getAttribute('data-lightbox');
+    var frame = dialog.querySelector('.lightbox__frame');
+    frame.classList.toggle('is-vertical', btn.hasAttribute('data-vertical'));
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1';
+    iframe.title = btn.getAttribute('aria-label') || 'Video';
+    iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    frame.innerHTML = '';
+    frame.appendChild(iframe);
+    dialog.querySelector('.lightbox__title').textContent = btn.getAttribute('data-title') || '';
+    dialog.querySelector('.lightbox__caption').textContent = btn.getAttribute('data-caption') || '';
+    document.documentElement.classList.add('has-lightbox');
+    if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+    dialog.querySelector('.lightbox__close').focus();
+  }
+
+  function close() {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function') dialog.close(); else { dialog.removeAttribute('open'); dialog.dispatchEvent(new Event('close')); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-lightbox]');
+    if (!btn) return;
+    e.preventDefault();
+    open(btn);
+  });
+})();
