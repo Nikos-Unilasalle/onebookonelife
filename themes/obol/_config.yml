@@ -1,0 +1,31 @@
+# Theme "obol" — One Book One Life
+
+menu:
+  - { label: Books, path: books/ }
+  - { label: Testimonies, path: testimonies/ }
+  - { label: About, path: about/ }
+  - { label: News, path: news/ }
+
+cta:
+  label: Participate!
+  path: participate/
+
+social:
+  - { name: Instagram, handle: "@onebookonelife_official", url: "https://www.instagram.com/onebookonelife_official/", icon: instagram }
+  - { name: YouTube, handle: "@onebookonelife_official", url: "https://www.youtube.com/@onebookonelife_official1329", icon: youtube }
+  - { name: TikTok, handle: "@onebook_onelife", url: "https://www.tiktok.com/@onebook_onelife", icon: tiktok }
+
+footer:
+  tagline: "Beautiful stories, beautiful messages."
+  partners: "Carried by UniLaSalle · Initiated at CY Cergy Paris Université · A contribution to UNESCO's Futures of Education initiative"
+  links:
+    - { label: Legal notice, path: legal/ }
+
+# Film about the genesis and spirit of the project (shown on the home page
+# and on pages with "film: true" in their front matter)
+film:
+  youtube: PGfZ0-BVpsI
+  title: "A new chapter for education"
+  duration: "17 min"
+  poster: img/hero-books.jpg
+  caption: "How One Book One Life was born, and the spirit that drives it."

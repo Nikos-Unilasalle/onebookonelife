@@ -1,0 +1,65 @@
+<%- partial('_partial/hero', {
+  title: 'What will education be like in 2050?',
+  subtitle: 'children answer!',
+  image: 'img/hero-home.jpg',
+  cta: { label: 'Discover the testimonies', path: 'testimonies/' }
+}) %>
+
+<section class="section concept">
+  <div class="container concept__grid">
+    <figure class="framed-circle reveal">
+      <img src="<%- url_for('img/concept-planete.jpg') %>" alt="Children's hands holding a small planet Earth" loading="lazy" width="960" height="540">
+    </figure>
+    <div class="concept__text reveal">
+      <%- partial('_partial/section-title', { title: 'Our concept', subtitle: 'a contribution to the UNESCO project', color: 'blue', align: 'left' }) %>
+      <p>In 2020, UNESCO launched an international reflection inviting everyone to imagine what school and education could look like in 2050. <strong>One Book One Life</strong> was born from a simple observation: in that debate, adults were consulted far more than children — yet children are the first concerned, and the most likely to imagine the ideal school of tomorrow.</p>
+      <p>So we give them a voice. Students write and illustrate picture books on the big questions of education; children read them, talk about them, and tell the world what they think.</p>
+      <a class="btn btn--blue" href="<%- url_for('about/') %>">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<section class="section film-section">
+  <div class="container">
+    <%- partial('_partial/section-title', { title: 'The project in a film', subtitle: 'how it all began', color: 'blue' }) %>
+    <div class="reveal"><%- partial('_partial/film') %></div>
+  </div>
+</section>
+
+<section class="section books-teaser">
+  <div class="container">
+    <div class="books-teaser__head reveal">
+      <img class="sun-badge" src="<%- url_for('img/logo-soleil-original.svg') %>" alt="" width="120" height="134" loading="lazy">
+      <%- partial('_partial/section-title', { title: 'Discover our books', subtitle: 'beautiful stories, beautiful messages' }) %>
+      <p class="lead">Ecology, technology, school, work, progress — and values like kindness, courage, sharing or solidarity. Unique characters every child can identify with, to open the conversation about the school of the future.</p>
+    </div>
+    <div class="reveal"><%- partial('_partial/books-query', { limit: 8 }) %></div>
+    <p class="center"><a class="btn btn--green btn--large" href="<%- url_for('books/') %>">Enjoy your reading!</a></p>
+  </div>
+</section>
+
+<%- partial('_partial/how-it-works') %>
+
+<section class="section testimonies-teaser">
+  <div class="container">
+    <%- partial('_partial/section-title', { title: 'They imagine the school of 2050', subtitle: 'children answer!', color: 'green' }) %>
+    <div class="testimony-grid testimony-grid--teaser reveal">
+      <% var picks = (site.data.testimonies || []).filter(function (t) { return !t.hidden; }).slice(0, 4); picks.forEach(function (t, i) { %><%- partial('_partial/testimony-card', { t: t, i: i }) %><% }) %>
+    </div>
+    <p class="center"><a class="btn btn--yellow" href="<%- url_for('testimonies/') %>">All the testimonies</a></p>
+  </div>
+</section>
+
+<% var posts = site.posts.sort('date', -1).limit(3); if (posts.length) { %>
+<section class="section notebook">
+  <div class="container">
+    <%- partial('_partial/section-title', { title: 'Latest news', subtitle: 'testimonies, news, exchanges', color: 'blue' }) %>
+    <div class="news-list">
+      <% posts.each(function (post, i) { %><%- partial('_partial/news-card', { post: post, i: i }) %><% }) %>
+    </div>
+    <p class="center"><a class="btn btn--yellow" href="<%- url_for('news/') %>">Know more</a></p>
+  </div>
+</section>
+<% } %>
+
+<%- partial('_partial/social') %>

@@ -1,0 +1,32 @@
+<%
+  var all = (site.data.testimonies || []).filter(function (t) { return !t.hidden; });
+  var labels = { 'europe': 'Europe', 'asia': 'Asia', 'north-america': 'North America', 'south-america': 'South America', 'africa': 'Africa', 'oceania': 'Oceania' };
+  var counts = {};
+  all.forEach(function (t) { counts[t.continent] = (counts[t.continent] || 0) + 1; });
+%>
+<%- partial('_partial/hero', { title: 'What will education be like in 2050?', subtitle: 'children answer!', image: 'img/hero-testimonies.jpg' }) %>
+<section class="section testimonies-page">
+  <div class="container">
+    <%- partial('_partial/section-title', { title: 'Pick a continent', subtitle: "and discover the children's opinions!", color: 'green' }) %>
+    <div class="filters" role="group" aria-label="Filter by continent" data-filters>
+      <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All <span><%= all.length %></span></button>
+      <% Object.keys(labels).forEach(function (k) { if (counts[k]) { %>
+        <button type="button" class="chip" data-filter="<%= k %>" aria-pressed="false"><%= labels[k] %> <span><%= counts[k] %></span></button>
+      <% } }) %>
+    </div>
+    <div class="testimony-grid" data-testimonies>
+      <% all.forEach(function (t, i) { %><%- partial('_partial/testimony-card', { t: t, i: i }) %><% }) %>
+    </div>
+    <% if (page.content && page.content.trim()) { %><div class="prose center-block"><%- page.content %></div><% } %>
+  </div>
+</section>
+<section class="section cta-band">
+  <div class="container cta-band__inner">
+    <img src="<%- url_for('img/logo-soleil-original.svg') %>" alt="" width="96" height="107" loading="lazy">
+    <div>
+      <p class="display-type">Your class has something to say?</p>
+      <p>Send us the children's ideas about the school of 2050 — video, audio, drawing or text.</p>
+    </div>
+    <a class="btn btn--yellow" href="<%- url_for('participate/') %>">Participate!</a>
+  </div>
+</section>

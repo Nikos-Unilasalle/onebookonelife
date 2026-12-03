@@ -1,0 +1,101 @@
+<%
+  var base = page.path.replace(/index\.html$/, '');
+  var editions = page.editions || [];
+  var first = editions[0];
+%>
+<section class="book-hero">
+  <div class="container book-hero__grid">
+    <figure class="book-hero__cover">
+      <% if (page.cover) { %><img src="<%- url_for(base + page.cover) %>" alt="Cover of <%= page.title %>" width="560" height="560"><% } %>
+    </figure>
+    <div class="book-hero__text">
+      <p class="eyebrow"><a href="<%- url_for('books/') %>">← All the books</a></p>
+      <h1 class="book-hero__title display-type"><%= page.title %></h1>
+      <% if (page.original_title) { %><p class="book-hero__original">Original title: <cite lang="fr"><%= page.original_title %></cite></p><% } %>
+      <p class="book-hero__credits display-script"><%= page.credits || ('written and illustrated by ' + page.author) %></p>
+      <div class="book-hero__summary"><%- page.content %></div>
+      <% if (page.themes && page.themes.length) { %>
+        <ul class="tags" aria-label="Themes"><% page.themes.forEach(function (t) { %><li><%= t %></li><% }) %></ul>
+      <% } %>
+      <% if (first) { %>
+        <a class="btn btn--yellow btn--large" href="#reader" data-scroll-reader><%- partial('_partial/icon', { name: 'book' }) %> Read the book</a>
+      <% } %>
+      <% if (page.author_note) { %>
+        <a class="link-arrow" href="<%- url_for(base + page.author_note) %>" target="_blank" rel="noopener">Author's note <%- partial('_partial/icon', { name: 'arrow' }) %></a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<% if (first) { %>
+<section class="reader-section" id="reader">
+  <div class="container">
+    <div class="flipbook" data-flipbook
+         data-worker="<%- url_for('vendor/pdf.worker.min.mjs') %>"
+         data-title="<%= page.title %>">
+      <% if (editions.length === 1) { %>
+        <div class="flipbook__langs"><span class="chip is-active is-static" lang="<%= first.code || '' %>"><%= first.lang %></span></div>
+      <% } %>
+      <% if (editions.length > 1) { %>
+        <div class="flipbook__langs" role="tablist" aria-label="Choose a language">
+          <% editions.forEach(function (e, i) { %>
+            <button type="button" role="tab" class="chip<% if (i === 0) { %> is-active<% } %>" aria-selected="<%= i === 0 %>"
+                    data-pdf="<%- url_for(base + e.pdf) %>" lang="<%= e.code || '' %>"><%= e.lang %></button>
+          <% }) %>
+        </div>
+      <% } %>
+      <div class="flipbook__stage" data-stage data-pdf="<%- url_for(base + first.pdf) %>">
+        <div class="flipbook__loading" data-loading>
+          <img src="<%- url_for('img/logo-soleil-original.svg') %>" alt="" width="80" height="89">
+          <p>Opening the book… <span data-progress></span></p>
+        </div>
+        <div class="flipbook__book" data-book></div>
+      </div>
+      <div class="flipbook__controls">
+        <button type="button" class="round-btn" data-prev aria-label="Previous page">‹</button>
+        <p class="flipbook__count" aria-live="polite"><span data-current>1</span> / <span data-total>–</span></p>
+        <button type="button" class="round-btn" data-next aria-label="Next page">›</button>
+        <span class="flipbook__spacer"></span>
+        <button type="button" class="round-btn round-btn--ghost" data-fullscreen aria-label="Full screen">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="round-btn round-btn--ghost" data-download href="<%- url_for(base + first.pdf) %>" download aria-label="Download the PDF">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <noscript><p class="center"><a class="btn btn--yellow" href="<%- url_for(base + first.pdf) %>">Open the PDF</a></p></noscript>
+    </div>
+  </div>
+</section>
+<% if (page.author_video) { %>
+<section class="section author-video">
+  <div class="container author-video__grid<% if (page.author_video_vertical) { %> is-vertical<% } %>">
+    <div class="author-video__text">
+      <%- partial('_partial/section-title', { title: 'Meet the author', subtitle: page.author, color: 'green', align: 'left' }) %>
+      <p><%= page.author %> tells how <em><%= page.title %></em> was born: the idea, the characters, and the message behind the story.</p>
+    </div>
+    <button class="author-video__player" type="button" data-youtube="<%= page.author_video %>" aria-label="Play the author's note by <%= page.author %>">
+      <img src="https://i.ytimg.com/vi/<%= page.author_video %>/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+      <span class="testimony__play"><%- partial('_partial/icon', { name: 'play' }) %></span>
+    </button>
+  </div>
+</section>
+<% } %>
+<script type="module" src="<%- url_for('js/flipbook.js') %>"></script>
+<script src="<%- url_for('vendor/page-flip.browser.js') %>" defer></script>
+<% } %>
+
+<%
+  var others = site.pages.filter(function (p) { return p.layout === 'book' && p.path !== page.path && !p.draft; }).toArray();
+  others = others.sort(function () { return 0; }).slice(0, 4);
+%>
+<% if (others.length) { %>
+<section class="section">
+  <div class="container">
+    <%- partial('_partial/section-title', { title: 'More stories', subtitle: 'keep on reading!', color: 'green' }) %>
+    <div class="book-grid book-grid--small">
+      <% others.forEach(function (b) { %><%- partial('_partial/book-card', { book: b }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>

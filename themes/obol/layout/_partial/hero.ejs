@@ -1,0 +1,15 @@
+<%
+  var img = (typeof image !== 'undefined' && image) || 'img/hero-home.jpg';
+  var small = (typeof compact !== 'undefined' && compact);
+%>
+<section class="hero<% if (small) { %> hero--compact<% } %>" style="--hero-img: url('<%- url_for(img) %>')">
+  <div class="hero__content">
+    <h1 class="hero__title">
+      <span class="display-type"><%- title %></span>
+      <% if (typeof subtitle !== 'undefined' && subtitle) { %><span class="display-script"><%- subtitle %></span><% } %>
+    </h1>
+    <% if (typeof cta !== 'undefined' && cta) { %>
+      <a class="btn btn--yellow btn--large" href="<%- url_for(cta.path) %>"><%= cta.label %></a>
+    <% } %>
+  </div>
+</section>

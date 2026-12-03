@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <img class="site-footer__sun" src="<%- url_for('img/logo-soleil-blanc.svg') %>" alt="" width="120" height="134" loading="lazy">
+      <p class="site-footer__tagline"><%= theme.footer.tagline %></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul>
+        <% theme.menu.forEach(function (item) { %>
+          <li><a href="<%- url_for(item.path) %>"><%= item.label %></a></li>
+        <% }) %>
+        <% theme.footer.links.forEach(function (item) { %>
+          <li><a href="<%- url_for(item.path) %>"><%= item.label %></a></li>
+        <% }) %>
+      </ul>
+      <a class="btn btn--white btn--small" href="<%- url_for(theme.cta.path) %>"><%= theme.cta.label %></a>
+    </nav>
+    <div class="site-footer__social">
+      <p class="site-footer__label">Follow us</p>
+      <ul>
+        <% theme.social.forEach(function (s) { %>
+          <li><a href="<%= s.url %>" rel="noopener" target="_blank" aria-label="<%= s.name %> <%= s.handle %>"><%- partial('_partial/icon', { name: s.icon }) %></a></li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+  <p class="site-footer__partners"><%= theme.footer.partners %></p>
+  <p class="site-footer__copy">© <%= new Date().getFullYear() %> One Book One Life</p>
+</footer>

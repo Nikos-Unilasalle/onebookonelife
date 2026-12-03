@@ -1,0 +1,69 @@
+# One Book One Life — Hexo configuration
+# Docs: https://hexo.io/docs/configuration.html
+
+## Site
+title: One Book One Life
+subtitle: "Let's imagine the future of education!"
+description: "Illustrated children's books written by students, to give children a voice on the future of education — a contribution to UNESCO's Futures of Education initiative."
+keywords: [children's books, UNESCO, futures of education, reading, school 2050]
+author: One Book One Life
+language: en
+timezone: Europe/Paris
+
+## URL
+## GitHub Pages: for https://<user>.github.io/<repo>/ set url to that address and root to /<repo>/
+## For a user/organisation site (https://<user>.github.io/) or a custom domain, keep root: /
+url: https://onebookonelife.github.io
+root: /
+permalink: news/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: true
+
+## Directory
+source_dir: source
+public_dir: public
+skip_render:
+  - "books/**/*.pdf"
+
+## Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: false
+
+## Home page setting — the home is source/index.md, the news list lives at /news/
+index_generator:
+  path: news
+  per_page: 12
+  order_by: -date
+
+## Date / Time format
+date_format: D MMMM YYYY
+time_format: HH:mm
+
+## Pagination
+per_page: 12
+pagination_dir: page
+
+## Markdown
+marked:
+  gfm: true
+  breaks: false
+  smartypants: true
+
+## Extensions
+theme: obol
+
+## Generated files to ignore when watching
+ignore:
+  - "**/.DS_Store"

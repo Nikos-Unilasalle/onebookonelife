@@ -1,0 +1,127 @@
+# Children testimonies — continent: europe | asia | north-america | south-america | africa | oceania
+# Set "hidden: true" to keep an entry without showing it on the site.
+- name: Owen
+  age: 12
+  place: "United States"
+  continent: north-america
+  youtube: UqFG9SPIl4w
+- name: Lily
+  age: 6
+  place: "Korea"
+  continent: asia
+  youtube: iKHkAJN_6xw
+  topic: "My ideal school"
+- name: Lily
+  age: 6
+  place: "Korea"
+  continent: asia
+  youtube: hT6yaSYOGhc
+  topic: "The river and the city"
+- name: Nahim
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: 7l26r_YAN7o
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Mathéo
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: e90zfkuMDkY
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Bastien
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: ebkZt4O-JmQ
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Camille
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: Bi1SYQOCIkU
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Quentin
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: AauR39WbsRQ
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Clara
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: WL6L6pUUvic
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Tom
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: ZocQqqMTmeQ
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Maxence
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: wx4R5_Zq8RM
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Matthieu
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: va8_953L9TQ
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Romane
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: OWLGFN6CFAc
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Morgane
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: Dgbp2ak8aiQ
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Lucie
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: 72RTRsoxxRU
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Louane
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: fvsxSYMvdrw
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Lise
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: g58bD6RbJ0U
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Maël
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: 1-arsioW-Io
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Inès
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: tHSNSFf5toU
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Manureva
+  age: 10
+  place: "Bourges, France"
+  continent: europe
+  youtube: Y_FtRujbXcQ
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)
+- name: Nina
+  age: 11
+  place: "Cergy-Pontoise, France"
+  continent: europe
+  youtube: p_31aKl-zys
+  hidden: true   # video private or deleted on YouTube (checked 2026-12-03)

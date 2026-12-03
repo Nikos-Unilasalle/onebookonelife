@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # url and root are taken from GitHub Pages itself, so the site works both as
+      # https://<user>.github.io/<repo>/ and on a custom domain without editing _config.yml.
+      - name: Point Hexo at the Pages address
+        run: |
+          base_path="${{ steps.pages.outputs.base_path }}"
+          printf 'url: %s\nroot: %s/\n' "${{ steps.pages.outputs.base_url }}" "$base_path" > _config.pages.yml
+          cat _config.pages.yml
+
+      - run: npm ci
+
+      - name: Build
+        run: npx hexo generate --config _config.yml,_config.pages.yml
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

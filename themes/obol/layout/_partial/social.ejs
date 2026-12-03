@@ -1,0 +1,17 @@
+<section class="section social">
+  <div class="container">
+    <%- partial('_partial/section-title', { title: 'Find us on social media', subtitle: '@onebookonelife' }) %>
+    <div class="social__photos">
+      <% [1,2,3,4].forEach(function (n) { %>
+        <a class="blob-photo blob-photo--<%= n %> reveal" href="<%= theme.social[0].url %>" rel="noopener" target="_blank" aria-label="One Book One Life on Instagram">
+          <img src="<%- url_for('img/insta-' + n + '.png') %>" alt="" loading="lazy" width="371" height="404">
+        </a>
+      <% }) %>
+    </div>
+    <ul class="social__links">
+      <% theme.social.forEach(function (s) { %>
+        <li><a href="<%= s.url %>" rel="noopener" target="_blank"><%- partial('_partial/icon', { name: s.icon }) %><span><strong><%= s.name %></strong><%= s.handle %></span></a></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>

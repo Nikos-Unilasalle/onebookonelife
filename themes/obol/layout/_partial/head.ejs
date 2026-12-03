@@ -1,0 +1,25 @@
+<%
+  var pageTitle = page.title ? page.title + ' · ' + config.title : config.title + ' — ' + config.subtitle;
+  var desc = page.description || page.summary || page.excerpt && strip_html(page.excerpt) || config.description;
+  desc = truncate(strip_html(String(desc)).replace(/\s+/g, ' '), { length: 180 });
+  var base = page.path ? page.path.replace(/index\.html$/, '') : '';
+  var ogImage = page.cover ? full_url_for(base + page.cover) : full_url_for('img/og-default.jpg');
+%>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= desc %>">
+  <link rel="canonical" href="<%= full_url_for(page.path.replace(/index\.html$/, '')) %>">
+  <meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
+  <meta property="og:site_name" content="<%= config.title %>">
+  <meta property="og:title" content="<%= page.title || config.title %>">
+  <meta property="og:description" content="<%= desc %>">
+  <meta property="og:image" content="<%= ogImage %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffd423">
+  <link rel="icon" type="image/png" href="<%- url_for('img/favicon.png') %>">
+  <link rel="preload" href="<%- url_for('fonts/SpecialElite-Regular.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="<%- url_for('fonts/MARKERMARK-REGULAR.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<%- url_for('css/style.css') %>">
+</head>

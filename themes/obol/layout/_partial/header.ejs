@@ -1,0 +1,23 @@
+<%
+  var current = '/' + page.path.replace(/index\.html$/, '');
+  function isActive(p) { var target = '/' + p; return current === target || (target !== '/' && current.indexOf(target) === 0); }
+%>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="site-logo" href="<%- url_for('/') %>" aria-label="<%= config.title %> — home">
+      <img src="<%- url_for('img/logotype-obol.png') %>" alt="one book one life" width="318" height="107">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <% theme.menu.forEach(function (item) { %>
+          <li><a href="<%- url_for(item.path) %>"<% if (isActive(item.path)) { %> aria-current="page"<% } %>><%= item.label %></a></li>
+        <% }) %>
+      </ul>
+      <a class="btn btn--yellow btn--small" href="<%- url_for(theme.cta.path) %>"><%= theme.cta.label %></a>
+    </nav>
+  </div>
+</header>

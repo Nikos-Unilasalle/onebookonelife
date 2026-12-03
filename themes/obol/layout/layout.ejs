@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'en' %>">
+<%- partial('_partial/head') %>
+<body class="layout-<%= page.layout || 'page' %>">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <%- partial('_partial/header') %>
+  <main id="main">
+    <%- body %>
+  </main>
+  <%- partial('_partial/footer') %>
+  <script src="<%- url_for('js/main.js') %>" defer></script>
+</body>
+</html>

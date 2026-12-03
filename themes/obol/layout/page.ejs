@@ -1,0 +1,9 @@
+<%- partial('_partial/hero', { title: page.title, subtitle: page.subtitle, image: page.hero_image || 'img/hero-news.jpg', compact: true }) %>
+<article class="section">
+  <% if (page.film) { %>
+  <div class="container film-intro"><%- partial('_partial/film') %></div>
+  <% } %>
+  <div class="container prose">
+    <%- page.content %>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+<%
+  var f = theme.film;
+  var posterImg = (typeof poster !== 'undefined' && poster) || f.poster;
+%>
+<figure class="film">
+  <button class="film__player" type="button" data-youtube="<%= f.youtube %>" aria-label="Play the film: <%= f.title %>">
+    <img src="<%- url_for(posterImg) %>" alt="" loading="lazy" width="1920" height="1080">
+    <span class="film__overlay">
+      <span class="film__kicker display-script">the film</span>
+      <span class="film__title display-type"><%= f.title %></span>
+      <span class="film__play"><%- partial('_partial/icon', { name: 'play' }) %></span>
+      <% if (f.duration) { %><span class="film__duration"><%= f.duration %></span><% } %>
+    </span>
+  </button>
+  <% if (f.caption) { %><figcaption class="film__caption"><%= f.caption %></figcaption><% } %>
+</figure>

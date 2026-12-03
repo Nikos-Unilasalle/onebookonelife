@@ -1,0 +1,20 @@
+<%
+  // Returns the list of book pages, sorted (order asc, then date desc)
+  var list = site.pages.filter(function (p) { return p.layout === 'book' && !p.draft; }).toArray();
+  list.sort(function (a, b) {
+    var oa = a.order == null ? 9999 : a.order, ob = b.order == null ? 9999 : b.order;
+    if (oa !== ob) return oa - ob;
+    return b.date - a.date;
+  });
+  if (typeof limit !== 'undefined' && limit) list = list.slice(0, limit);
+%><% if (!list.length) { %>
+  <div class="empty-shelf">
+    <img src="<%- url_for('img/logo-soleil-original.svg') %>" alt="" width="110" height="122" loading="lazy">
+    <p class="display-type">New books are on their way…</p>
+    <p>Our bookshelf is being restocked. Come back very soon!</p>
+  </div>
+<% } else { %>
+  <div class="book-grid">
+    <% list.forEach(function (book) { %><%- partial('_partial/book-card', { book: book }) %><% }) %>
+  </div>
+<% } %>

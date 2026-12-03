@@ -1,0 +1,17 @@
+<%- partial('_partial/hero', { title: page.title, subtitle: page.subtitle, image: page.hero_image || 'img/hero-news.jpg', compact: true }) %>
+<article class="section">
+  <div class="container prose">
+    <p class="post-meta"><time datetime="<%= date_xml(page.date) %>"><%= date(page.date) %></time><% if (page.source_url) { %> · Source: <a href="<%= page.source_url %>" rel="noopener"><%= page.source_name || 'UNESCO' %></a><% } %></p>
+    <%- page.content %>
+  </div>
+</article>
+<% var more = site.posts.sort('date', -1).filter(function (p) { return p.path !== page.path; }).slice(0, 2); if (more.length) { %>
+<section class="section notebook notebook--short">
+  <div class="container">
+    <%- partial('_partial/section-title', { title: 'To go further', subtitle: 'we recommend', color: 'blue' }) %>
+    <div class="news-list">
+      <% more.forEach(function (post, i) { %><%- partial('_partial/news-card', { post: post, i: i }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>

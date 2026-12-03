@@ -1,0 +1,15 @@
+<%
+  var tones = ['yellow', 'blue', 'green'];
+  var tone = tones[(typeof i !== 'undefined' ? i : 0) % 3];
+%>
+<article class="testimony tone-<%= tone %>" data-continent="<%= t.continent %>">
+  <button class="testimony__video" type="button" data-youtube="<%= t.youtube %>" aria-label="Play <%= t.name %>'s testimony">
+    <img src="https://i.ytimg.com/vi/<%= t.youtube %>/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="testimony__play"><%- partial('_partial/icon', { name: 'play' }) %></span>
+  </button>
+  <div class="testimony__meta">
+    <h3 class="testimony__name"><%= t.name %></h3>
+    <p class="testimony__info"><%= t.age %> years old · <%= t.place %></p>
+    <% if (t.topic) { %><p class="testimony__topic"><%= t.topic %></p><% } %>
+  </div>
+</article>

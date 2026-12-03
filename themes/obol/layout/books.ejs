@@ -1,0 +1,9 @@
+<%- partial('_partial/hero', { title: page.title || 'Discover our books', subtitle: page.subtitle || 'authors tell their experience', image: 'img/hero-books.jpg' }) %>
+<section class="section books-page">
+  <div class="container">
+    <%- partial('_partial/section-title', { title: 'Beautiful stories &amp; messages', subtitle: 'enjoy your reading!' }) %>
+    <% if (page.content && page.content.trim()) { %><div class="lead center-block"><%- page.content %></div><% } %>
+    <%- partial('_partial/books-query') %>
+  </div>
+</section>
+<%- partial('_partial/how-it-works') %>

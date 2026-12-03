@@ -1,0 +1,17 @@
+<%
+  var base = book.path.replace(/index\.html$/, '');
+  var langs = (book.editions || []).map(function (e) { return e.lang; });
+%>
+<article class="book-card">
+  <a class="book-card__link" href="<%- url_for(base) %>">
+    <div class="book-card__cover">
+      <% if (book.cover) { %>
+        <img src="<%- url_for(base + book.cover) %>" alt="Cover of <%= book.title %>" loading="lazy" width="386" height="386">
+      <% } %>
+      <span class="book-card__read"><%- partial('_partial/icon', { name: 'book' }) %> Read</span>
+    </div>
+    <h3 class="book-card__title"><%= book.title %></h3>
+    <% if (book.author) { %><p class="book-card__author">by <%= book.author %></p><% } %>
+    <% if (langs.length > 1) { %><p class="book-card__langs"><%= langs.length %> languages</p><% } else if (langs.length === 1) { %><p class="book-card__langs"><%= langs[0] %></p><% } %>
+  </a>
+</article>

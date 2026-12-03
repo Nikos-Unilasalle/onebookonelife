@@ -1,0 +1,24 @@
+{
+  "name": "onebookonelife",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "hexo generate",
+    "clean": "hexo clean",
+    "server": "hexo server",
+    "new-book": "node tools/new-book.mjs",
+    "vendor": "cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs themes/obol/source/vendor/ && cp node_modules/page-flip/dist/js/page-flip.browser.js themes/obol/source/vendor/"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "dependencies": {
+    "hexo": "^8.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.0",
+    "hexo-server": "^3.0.0",
+    "page-flip": "^2.0.7",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

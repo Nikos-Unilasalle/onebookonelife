@@ -1,0 +1,12 @@
+<% var tone = ['yellow', 'green', 'blue'][(typeof i !== 'undefined' ? i : 0) % 3]; %>
+<article class="news-card tone-<%= tone %> reveal">
+  <div class="news-card__body">
+    <h3 class="news-card__title"><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3>
+    <p class="news-card__date display-script"><time datetime="<%= date_xml(post.date) %>">on <%= date(post.date) %></time></p>
+    <p class="news-card__excerpt"><%= truncate(strip_html(post.excerpt || post.content), { length: 170 }) %></p>
+    <a class="news-card__more" href="<%- url_for(post.path) %>">Read more <%- partial('_partial/icon', { name: 'arrow' }) %></a>
+  </div>
+  <% if (post.cover) { %>
+    <figure class="news-card__img"><img src="<%- url_for(post.cover) %>" alt="" loading="lazy" width="400" height="400"></figure>
+  <% } %>
+</article>
