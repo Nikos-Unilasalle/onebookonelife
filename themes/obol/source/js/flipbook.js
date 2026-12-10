@@ -80,10 +80,26 @@ function init(rootEl) {
     const shift = vpage.half === 'right' ? -viewport.width / 2 : 0;
     await page.render({ canvasContext: ctx, viewport, transform: [1, 0, 0, 1, shift, 0] }).promise;
     if (myToken !== token) return;
-    const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.9));
-    const url = URL.createObjectURL(blob);
-    objectUrls.push(url);
-    img.src = url;
+    // Show the canvas itself (no re-encoding: much faster for big books)
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', img.alt);
+    canvas.className = 'page__render';
+    img.replaceWith(canvas);
+    // Then, off the critical path, swap it for a compressed image to free memory
+    // (dozens of full-size canvases would exceed mobile browsers' limits).
+    canvas.toBlob((blob) => {
+      if (!blob || myToken !== token) return;
+      const url = URL.createObjectURL(blob);
+      objectUrls.push(url);
+      const im = new Image();
+      im.alt = img.alt;
+      im.src = url;
+      im.decode().then(() => {
+        if (!canvas.isConnected) return;
+        canvas.replaceWith(im);
+        canvas.width = canvas.height = 0;
+      }).catch(() => {});
+    }, 'image/jpeg', 0.9);
   }
 
   // Detect double-page spreads (pages about twice as wide as the single pages) and split them.
@@ -157,7 +173,7 @@ function init(rootEl) {
         imgs.push(img);
       }
 
-      const renderWidth = Math.min(pageW * 1.25, 1100);
+      const renderWidth = Math.min(pageW, 900);
       // First spread right away, then the rest in the background.
       await Promise.all([1, 2, 3].filter((n) => n <= total).map((n) => renderPage(vpages[n - 1], imgs[n - 1], renderWidth, myToken)));
       if (myToken !== token) return;
@@ -186,10 +202,29 @@ function init(rootEl) {
       updateCount();
       rootEl.classList.add('is-ready');
 
-      for (let n = 4; n <= total; n++) {
-        if (myToken !== token) return;
-        await renderPage(vpages[n - 1], imgs[n - 1], renderWidth, myToken);
-      }
+      // Render the remaining pages in the background, always starting with the
+      // pages around the one being read (so fast readers never meet blank pages).
+      const done = new Set([0, 1, 2]);
+      const nextIndex = () => {
+        const cur = flip ? flip.getCurrentPageIndex() : 0;
+        for (let d = 0; d <= 5; d++) {
+          for (const i of [cur + d, cur - d]) {
+            if (i >= 0 && i < total && !done.has(i)) return i;
+          }
+        }
+        for (let i = 0; i < total; i++) if (!done.has(i)) return i;
+        return -1;
+      };
+      const worker = async () => {
+        for (;;) {
+          if (myToken !== token) return;
+          const i = nextIndex();
+          if (i < 0) return;
+          done.add(i);
+          await renderPage(vpages[i], imgs[i], renderWidth, myToken);
+        }
+      };
+      await Promise.all([worker(), worker()]);
     } catch (err) {
       if (myToken !== token) return;
       console.error(err);

@@ -10,8 +10,9 @@
 %>
 <section class="book-hero">
   <div class="container book-hero__grid">
-    <figure class="book-hero__cover">
-      <% if (page.cover) { %><img src="<%- url_for(base + page.cover) %>" alt="Cover of <%= page.title %>" width="560" height="560"><% } %>
+    <figure class="book-hero__cover<% if (page.cover_full) { %> is-portrait<% } %>">
+      <% if (page.cover_full) { %><img src="<%- url_for(base + page.cover_full) %>" alt="Cover of <%= page.title %>" width="760" height="1212">
+      <% } else if (page.cover) { %><img src="<%- url_for(base + page.cover) %>" alt="Cover of <%= page.title %>" width="560" height="560"><% } %>
     </figure>
     <div class="book-hero__text">
       <p class="eyebrow"><a href="<%- url_for('books/') %>">← All the books</a></p>
