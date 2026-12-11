@@ -540,7 +540,7 @@ strong { color: var(--ink-strong); }
   .calameo__note { border-radius: 14px; }
 }
 /* Scripts the typewriter font does not cover (Tamil, Japanese, Korean, Chinese…) */
-.chip:is([lang="ta"], [lang="ja"], [lang="ko"], [lang="zh"], [lang="vi"]) { font-family: var(--font-body), system-ui, sans-serif; font-weight: 600; }
+.chip:is([lang="ta"], [lang="ja"], [lang="ko"], [lang="zh"], [lang="vi"], [lang="ar"]) { font-family: var(--font-body), system-ui, sans-serif; font-weight: 600; }
 
 .external-editions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1rem; }
 

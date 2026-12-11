@@ -36,6 +36,7 @@ function init(rootEl) {
   let ratio = 1.414;
   let token = 0;
   let total = 0;
+  let rtl = false; // right-to-left books (e.g. Arabic): pages are reversed and read from the end
   const objectUrls = [];
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -53,12 +54,14 @@ function init(rootEl) {
     if (!flip) return;
     const i = flip.getCurrentPageIndex();
     const orientation = flip.getOrientation();
-    let label = String(i + 1);
+    let shown = [i];
     if (orientation === 'landscape' && i > 0 && i < total - 1) {
       const left = i % 2 === 1 ? i : i - 1;
-      label = (left + 1) + '–' + Math.min(left + 2, total);
+      shown = [left, Math.min(left + 1, total - 1)];
     }
-    elCurrent.textContent = label;
+    // Page numbers in reading order (reversed for right-to-left books)
+    const nums = [...new Set(shown.map((k) => (rtl ? total - k : k + 1)))].sort((a, b) => a - b);
+    elCurrent.textContent = nums.join('–');
     btnPrev.disabled = i <= 0;
     btnNext.disabled = i >= total - 1 || (orientation === 'landscape' && i >= total - 2 && total % 2 === 0 && i !== 0);
   }
@@ -129,12 +132,16 @@ function init(rootEl) {
     const fresh = document.createElement('div');
     fresh.className = 'flipbook__book';
     fresh.setAttribute('data-book', '');
+    fresh.dir = 'ltr';
     if (old) old.replaceWith(fresh); else stage.appendChild(fresh);
     return fresh;
   }
 
-  async function load(url) {
+  async function load(url, isRtl) {
     const myToken = ++token;
+    rtl = !!isRtl;
+    btnPrev.setAttribute('aria-label', rtl ? 'Next page' : 'Previous page');
+    btnNext.setAttribute('aria-label', rtl ? 'Previous page' : 'Next page');
     rootEl.classList.remove('is-ready', 'is-error');
     progress.textContent = '';
     const bookEl = cleanup();
@@ -149,7 +156,7 @@ function init(rootEl) {
 
       const built = await buildPages();
       if (myToken !== token) return;
-      const vpages = built.list;
+      const vpages = rtl ? built.list.slice().reverse() : built.list;
       total = vpages.length;
       elTotal.textContent = total;
       ratio = built.ratio;
@@ -165,7 +172,7 @@ function init(rootEl) {
         div.className = 'page';
         if (i === 1 || i === total) div.dataset.density = 'hard';
         const img = document.createElement('img');
-        img.alt = rootEl.dataset.title + ' — page ' + i;
+        img.alt = rootEl.dataset.title + ' — page ' + (rtl ? total - i + 1 : i);
         img.decoding = 'async';
         img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 ' + Math.round(10 * ratio) + '"><rect width="100%" height="100%" fill="#fffdf7"/></svg>');
         div.appendChild(img);
@@ -174,8 +181,9 @@ function init(rootEl) {
       }
 
       const renderWidth = Math.min(pageW, 900);
-      // First spread right away, then the rest in the background.
-      await Promise.all([1, 2, 3].filter((n) => n <= total).map((n) => renderPage(vpages[n - 1], imgs[n - 1], renderWidth, myToken)));
+      // First spread right away (the end of the array for right-to-left books), then the rest in the background.
+      const firstIdx = (rtl ? [total - 1, total - 2, total - 3] : [0, 1, 2]).filter((k) => k >= 0 && k < total);
+      await Promise.all(firstIdx.map((k) => renderPage(vpages[k], imgs[k], renderWidth, myToken)));
       if (myToken !== token) return;
 
       const St = await waitForPageFlip();
@@ -197,6 +205,7 @@ function init(rootEl) {
         autoSize: true,
       });
       flip.loadFromHTML(bookEl.querySelectorAll('.page'));
+      if (rtl) flip.turnToPage(total - 1);
       flip.on('flip', updateCount);
       flip.on('changeOrientation', updateCount);
       updateCount();
@@ -204,7 +213,7 @@ function init(rootEl) {
 
       // Render the remaining pages in the background, always starting with the
       // pages around the one being read (so fast readers never meet blank pages).
-      const done = new Set([0, 1, 2]);
+      const done = new Set(firstIdx);
       const nextIndex = () => {
         const cur = flip ? flip.getCurrentPageIndex() : 0;
         for (let d = 0; d <= 5; d++) {
@@ -273,7 +282,7 @@ function init(rootEl) {
         b.setAttribute('aria-selected', String(on));
       });
       download.href = tab.dataset.pdf;
-      load(tab.dataset.pdf);
+      load(tab.dataset.pdf, tab.hasAttribute('data-rtl'));
     });
   }
 
@@ -285,7 +294,7 @@ function init(rootEl) {
   });
 
   // Start loading when the reader approaches the viewport
-  const start = () => load(stage.dataset.pdf);
+  const start = () => load(stage.dataset.pdf, stage.hasAttribute('data-rtl'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       if (entries.some((en) => en.isIntersecting)) { io.disconnect(); start(); }

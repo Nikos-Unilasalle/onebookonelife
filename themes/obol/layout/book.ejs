@@ -48,11 +48,11 @@
         <div class="flipbook__langs" role="tablist" aria-label="Choose a language">
           <% editions.forEach(function (e, i) { %>
             <button type="button" role="tab" class="chip<% if (i === 0) { %> is-active<% } %>" aria-selected="<%= i === 0 %>"
-                    data-pdf="<%- url_for(base + e.pdf) %>" lang="<%= e.code || '' %>"><%= e.lang %></button>
+                    data-pdf="<%- url_for(base + e.pdf) %>"<% if (e.dir === 'rtl') { %> data-rtl<% } %> lang="<%= e.code || '' %>"><%= e.lang %></button>
           <% }) %>
         </div>
       <% } %>
-      <div class="flipbook__stage" data-stage data-pdf="<%- url_for(base + first.pdf) %>">
+      <div class="flipbook__stage" data-stage data-pdf="<%- url_for(base + first.pdf) %>"<% if (first.dir === 'rtl') { %> data-rtl<% } %>>
         <div class="flipbook__loading" data-loading>
           <img src="<%- url_for('img/logo-soleil-original.svg') %>" alt="" width="80" height="89">
           <p>Opening the book… <span data-progress></span></p>
