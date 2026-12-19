@@ -45,10 +45,14 @@ function init(rootEl) {
     // Keep the whole spread visible: limit width by the available height.
     const fs = document.fullscreenElement === rootEl;
     const availH = (fs ? window.innerHeight - 170 : window.innerHeight * 0.78);
-    const portrait = stage.clientWidth < 720;
+    const portrait = singleMode();
     const maxW = (availH / ratio) * (portrait ? 1 : 2);
     stage.style.maxWidth = fs ? Math.floor(maxW) + 'px' : Math.min(1120, Math.floor(maxW)) + 'px';
   }
+
+  // One page at a time on narrow screens, and for landscape books
+  // (two landscape pages side by side would be far too small to read).
+  function singleMode() { return stage.clientWidth < 720 || ratio < 0.85; }
 
   function updateCount() {
     if (!flip) return;
@@ -118,7 +122,11 @@ function init(rootEl) {
     const single = maxAspect / minAspect > 1.6 ? minAspect : (minAspect > 1.6 ? minAspect / 2 : minAspect);
     const list = [];
     sizes.forEach((s) => {
-      if (s.a > single * 1.6) list.push({ num: s.n, half: 'left' }, { num: s.n, half: 'right' });
+      // In a right-to-left book the right half of a spread is read first.
+      if (s.a > single * 1.6) {
+        if (rtl) list.push({ num: s.n, half: 'right' }, { num: s.n, half: 'left' });
+        else list.push({ num: s.n, half: 'left' }, { num: s.n, half: 'right' });
+      }
       else list.push({ num: s.n, half: null });
     });
     return { list, ratio: 1 / single };
@@ -162,7 +170,7 @@ function init(rootEl) {
       ratio = built.ratio;
       sizeStage();
 
-      const narrow = stage.clientWidth < 720;
+      const narrow = singleMode();
       const pageW = Math.round(Math.min(stage.clientWidth / (narrow ? 1 : 2), 700));
       const pageH = Math.round(pageW * ratio);
 
